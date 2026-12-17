@@ -1,0 +1,12 @@
+{
+  "name": "for-my-lv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neko Bien — Romantic 3D Cat Meme Album & Future ESP Project",
+  "scripts": {
+    "install:all": "npm --prefix src/web run install:all",
+    "dev": "npm --prefix src/web run dev",
+    "build": "npm --prefix src/web run build",
+    "start": "npm --prefix src/web start"
+  }
+}
