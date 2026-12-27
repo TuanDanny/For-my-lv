@@ -5,10 +5,6 @@ function clamp01(v) {
   return Math.max(0, Math.min(1, v));
 }
 
-function easeOutCubic(t) {
-  return 1 - Math.pow(1 - t, 3);
-}
-
 // 3 sequential Apple-style bidirectional scroll-zoom frames:
 // Scrolls from tiny (~1px) -> full frame on scroll down, shrinks smoothly back on scroll up.
 export default function SecretNotesSection({ loveConfig }) {
@@ -37,23 +33,31 @@ export default function SecretNotesSection({ loveConfig }) {
         }
 
         const rect = track.getBoundingClientRect();
-        // Tighter 2x shorter scroll curve: tiny (~1px) on enter -> crisp full size quickly
-        const enterProgress = clamp01((vh * 0.98 - rect.top) / (vh * 0.48));
-        const enterEased = easeOutCubic(enterProgress);
+        // Enter across 0.62vh so you clearly see tiny (~1px) -> surge -> crisp full size
+        const enterProgress = clamp01((vh * 0.96 - rect.top) / (vh * 0.62));
+        const eased = Math.pow(enterProgress, 1.65);
 
-        // Gentle exit as the track leaves the upper half of the viewport
+        // Dramatic reverse exit as the track leaves the upper screen
         const exitProgress = clamp01((vh * 0.42 - rect.bottom) / (vh * 0.36));
+        const exitEased = Math.pow(exitProgress, 1.4);
 
-        let scale = 0.004 + enterEased * 0.996;
-        let opacity = Math.min(1, enterProgress * 1.8);
+        let scale = 0.01 + eased * 0.99;
+        let opacity = clamp01(enterProgress * 1.45);
+        let blurPx = (1 - enterProgress) * 16;
+        let translateY = (1 - eased) * 58;
+        let rotateX = (1 - eased) * 20;
 
         if (exitProgress > 0) {
-          scale = 1 - exitProgress * 0.18;
-          opacity = Math.max(0, 1 - exitProgress * 1.15);
+          scale = Math.max(0.55, 1 - exitEased * 0.38);
+          opacity = Math.max(0, 1 - exitEased * 1.15);
+          blurPx = exitEased * 10;
+          translateY = -exitEased * 36;
+          rotateX = -exitEased * 12;
         }
 
-        card.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
+        card.style.transform = `perspective(1150px) translate3d(0, ${translateY.toFixed(1)}px, 0) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         card.style.opacity = opacity.toFixed(3);
+        card.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
       }
     };
 
@@ -79,7 +83,7 @@ export default function SecretNotesSection({ loveConfig }) {
       content: (
         <div className="zoom-frame-card greeting-card">
           <h2 className="zoom-greeting-title">
-            Hé nhô chị <em>thảo ^^</em>
+            Hé nhô chị <em>Thảo ^^</em>
           </h2>
         </div>
       ),
