@@ -37,10 +37,10 @@ app.use(express.json({ limit: '2mb' }));
 // --- Metadata persistence ---
 const DEFAULT_LOVE_CONFIG = {
   recipientName: 'Chị Thảo',
-  senderName: 'Từ người luôn nghĩ về chị',
+  senderName: 'Từ -Ân-',
   envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ chị mở...',
-  heroTitle: 'Góc xanh biếc & những chiếc Mèo Nhỏ',
-  heroEm: 'Mèo Nhỏ',
+  heroTitle: 'This Letter just for u\nWo xi huan de ren',
+  heroEm: 'Wo xi huan de ren',
   heroSubtitle: 'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ chị.',
   letterBody: '',
   storyQuote: 'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của chị Thảo đều nhẹ nhàng và nhiều tiếng cười như thế này.',
@@ -96,12 +96,15 @@ async function readMeta() {
       return {
         items: parsed.items && typeof parsed.items === 'object' ? parsed.items : {},
         loveConfig: mergeLoveConfig(parsed.loveConfig),
+        replyNote: parsed.replyNote && typeof parsed.replyNote.message === 'string' && parsed.replyNote.message.trim()
+          ? parsed.replyNote
+          : null,
       };
     }
   } catch {
     // File does not exist yet or is invalid
   }
-  return { items: {}, loveConfig: mergeLoveConfig() };
+  return { items: {}, loveConfig: mergeLoveConfig(), replyNote: null };
 }
 
 function writeMeta(data) {
@@ -200,6 +203,7 @@ async function scanCatMemeDirectory() {
     folders,
     images,
     loveConfig: meta.loveConfig,
+    replyNote: meta.replyNote,
   };
 }
 
@@ -300,6 +304,28 @@ app.put('/api/love-config', async (req, res) => {
     await writeMeta(meta);
     broadcastSync('love-config');
     res.json({ ok: true, loveConfig: nextConfig });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+app.put('/api/reply-note', async (req, res) => {
+  try {
+    const message = String(req.body?.message || '').trim().slice(0, 1200);
+    if (!message) {
+      return res.status(400).json({ error: 'Nội dung thư trống' });
+    }
+    const sender = String(req.body?.sender || '').trim().slice(0, 40) || 'Chị Thảo';
+    const meta = await readMeta();
+    const replyNote = {
+      message,
+      sender,
+      updatedAt: new Date().toISOString(),
+    };
+    meta.replyNote = replyNote;
+    await writeMeta(meta);
+    broadcastSync('reply-note');
+    res.json({ ok: true, replyNote });
   } catch (err) {
     res.status(400).json({ error: err.message });
   }

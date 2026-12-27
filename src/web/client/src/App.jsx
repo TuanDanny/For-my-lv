@@ -16,10 +16,42 @@ import SlideshowModal from './components/SlideshowModal';
 import UploadModal from './components/UploadModal';
 import LoveConfigModal from './components/LoveConfigModal';
 import QrShareModal from './components/QrShareModal';
+import ReplyLetterModal from './components/ReplyLetterModal';
 import { dreamyAmbience } from './utils/ambientAudio';
 import { copyMemeToClipboard } from './utils/clipboard';
 
 const STATIC_STORAGE_KEY = 'neko_static_overrides_v1';
+const REPLY_STORAGE_KEY = 'neko_reply_letter_v1';
+
+function readStoredReply() {
+  try {
+    const raw = localStorage.getItem(REPLY_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.message === 'string' && parsed.message.trim()) {
+      return {
+        message: parsed.message.trim(),
+        sender: typeof parsed.sender === 'string' && parsed.sender.trim() ? parsed.sender.trim() : 'Chị Thảo',
+        updatedAt: parsed.updatedAt || null,
+      };
+    }
+  } catch {
+    // Ignore storage issues
+  }
+  return null;
+}
+
+function writeStoredReply(reply) {
+  try {
+    if (reply) {
+      localStorage.setItem(REPLY_STORAGE_KEY, JSON.stringify(reply));
+    } else {
+      localStorage.removeItem(REPLY_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage issues
+  }
+}
 
 function readStaticOverrides() {
   try {
@@ -47,10 +79,10 @@ function writeStaticOverrides(data) {
 
 const DEFAULT_LOVE_CONFIG = {
   recipientName: 'Chị Thảo',
-  senderName: 'Từ người luôn nghĩ về chị',
+  senderName: 'Từ -Ân-',
   envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ chị mở...',
-  heroTitle: 'Góc xanh biếc & những chiếc Mèo Nhỏ',
-  heroEm: 'Mèo Nhỏ',
+  heroTitle: 'This Letter just for u\nWo xi huan de ren',
+  heroEm: 'Wo xi huan de ren',
   heroSubtitle:
     'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ chị.',
   letterBody: '',
@@ -110,6 +142,8 @@ export default function App() {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [loveModalOpen, setLoveModalOpen] = useState(false);
   const [qrModalOpen, setQrModalOpen] = useState(false);
+  const [replyModalOpen, setReplyModalOpen] = useState(false);
+  const [replyNote, setReplyNote] = useState(() => readStoredReply());
   const [toast, setToast] = useState('');
 
   const showToast = useCallback((msg) => {
@@ -171,6 +205,10 @@ export default function App() {
         ...data,
         loveConfig: data.loveConfig || DEFAULT_LOVE_CONFIG,
       });
+      if (!staticFallback && data?.replyNote?.message) {
+        setReplyNote(data.replyNote);
+        writeStoredReply(data.replyNote);
+      }
     } catch (err) {
       showToast(err.message || 'Lỗi kết nối thư mục cat meme');
     } finally {
@@ -364,6 +402,39 @@ export default function App() {
     showToast('Đã cập nhật lời nhắn bí mật ✨');
   };
 
+  const handleSaveReply = async ({ message, sender }) => {
+    const nextReply = {
+      message: message.trim(),
+      sender: sender.trim() || 'Chị Thảo',
+      updatedAt: new Date().toISOString(),
+    };
+
+    if (isStaticMode) {
+      writeStoredReply(nextReply);
+      setReplyNote(nextReply);
+      showToast('Đã đính kèm thư nhắn lại dưới lá thư ♡');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/reply-note', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(nextReply),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Không thể lưu thư');
+      const saved = data.replyNote || nextReply;
+      writeStoredReply(saved);
+      setReplyNote(saved);
+      showToast('Đã đính kèm thư nhắn lại dưới lá thư ♡');
+    } catch {
+      writeStoredReply(nextReply);
+      setReplyNote(nextReply);
+      showToast('Đã đính kèm thư nhắn lại trên trình duyệt ♡');
+    }
+  };
+
   const handleCopy = async (item) => {
     const result = await copyMemeToClipboard(item.url);
     if (result === 'image') {
@@ -446,7 +517,12 @@ export default function App() {
       </section>
 
       {/* Chapter 2: 3 Sequential Scroll-Zoom Frames */}
-      <SecretNotesSection loveConfig={loveConfig} />
+      <SecretNotesSection
+        loveConfig={loveConfig}
+        replyNote={replyNote}
+        onOpenReply={() => setReplyModalOpen(true)}
+        onScrollTo={scrollToSection}
+      />
 
       {/* Chapter 3: Continuous 3D Curved Gallery Strip */}
       <CurvedGalleryStrip
@@ -600,6 +676,14 @@ export default function App() {
         <QrShareModal
           loveConfig={loveConfig}
           onClose={() => setQrModalOpen(false)}
+        />
+      )}
+
+      {replyModalOpen && (
+        <ReplyLetterModal
+          initialReply={replyNote}
+          onClose={() => setReplyModalOpen(false)}
+          onSend={handleSaveReply}
         />
       )}
 

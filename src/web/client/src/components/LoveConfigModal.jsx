@@ -81,10 +81,11 @@ export default function LoveConfigModal({ loveConfig, onClose, onSave }) {
           </div>
 
           <div>
-            <label className="field-label" htmlFor="lc-hero">Tiêu đề chính đầu trang</label>
-            <input
+            <label className="field-label" htmlFor="lc-hero">Tiêu đề chính đầu trang (xuống dòng được)</label>
+            <textarea
               id="lc-hero"
-              className="dream-input"
+              className="dream-textarea"
+              style={{ minHeight: '68px' }}
               value={form.heroTitle}
               onChange={(e) => updateField('heroTitle', e.target.value)}
             />

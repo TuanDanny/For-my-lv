@@ -1,18 +1,40 @@
 import { useEffect, useRef } from 'react';
-import { Heart } from 'lucide-react';
+import { ChevronDown, Heart, Paperclip } from 'lucide-react';
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
 }
 
+function formatReplyTime(iso) {
+  if (!iso) return '';
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('vi-VN', {
+      day: '2-digit',
+      month: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return '';
+  }
+}
+
 // 3 sequential Apple-style bidirectional scroll-zoom frames:
 // Scrolls from tiny (~1px) -> full frame on scroll down, shrinks smoothly back on scroll up.
-export default function SecretNotesSection({ loveConfig }) {
+export default function SecretNotesSection({
+  loveConfig,
+  replyNote,
+  onOpenReply,
+  onScrollTo,
+}) {
   const trackRefs = useRef([]);
   const cardRefs = useRef([]);
 
   const letterBody = (loveConfig?.letterBody || '').trim();
-  const senderName = loveConfig?.senderName || '';
+  const senderName = (loveConfig?.senderName || '').trim() || 'Từ -Ân-';
+  const hasReply = Boolean(replyNote && replyNote.message && replyNote.message.trim());
 
   useEffect(() => {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -74,12 +96,24 @@ export default function SecretNotesSection({ loveConfig }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [hasReply]);
+
+  const handleNext = (targetId) => {
+    if (onScrollTo) {
+      onScrollTo(targetId);
+      return;
+    }
+    const el = document.getElementById(targetId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const frames = [
     {
       id: 'zoom-frame-1',
       className: 'zoom-frame-track',
+      stickyClassName: 'zoom-frame-sticky',
+      nextId: 'zoom-frame-2',
+      nextLabel: 'Kéo tới lời nhắn tiếp theo',
       content: (
         <div className="zoom-frame-card greeting-card">
           <h2 className="zoom-greeting-title">
@@ -91,6 +125,9 @@ export default function SecretNotesSection({ loveConfig }) {
     {
       id: 'zoom-frame-2',
       className: 'zoom-frame-track',
+      stickyClassName: 'zoom-frame-sticky',
+      nextId: 'zoom-frame-3',
+      nextLabel: 'Kéo tới bức thư',
       content: (
         <div className="zoom-frame-card greeting-card">
           <h2 className="zoom-greeting-title">
@@ -101,37 +138,90 @@ export default function SecretNotesSection({ loveConfig }) {
     },
     {
       id: 'zoom-frame-3',
-      className: 'zoom-frame-track zoom-frame-track-letter',
+      className: `zoom-frame-track zoom-frame-track-letter${hasReply ? ' has-reply' : ''}`,
+      stickyClassName: `zoom-frame-sticky zoom-frame-sticky-letter${hasReply ? ' has-reply' : ''}`,
+      nextId: 'curved-gallery',
+      nextLabel: 'Kéo tới góc ảnh mèo',
       content: (
-        <div className="zoom-frame-card letter-card">
-          <div className="letter-card-head">
-            <span className="letter-salutation">Dear chị Thảo,</span>
-            <Heart size={18} className="letter-heart-icon" fill="currentColor" />
+        <div className="letter-stack-wrap">
+          <div className="zoom-frame-card letter-card">
+            <div className="letter-card-head">
+              <span className="letter-salutation">Dear chị Thảo,</span>
+              <Heart size={18} className="letter-heart-icon" fill="currentColor" />
+            </div>
+
+            {letterBody ? (
+              <div className="letter-body-text">
+                {letterBody.split(/\n+/).map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+            ) : (
+              <div className="letter-placeholder-lines" aria-label="Khoảng trống để viết thư 120–150 chữ">
+                <p className="letter-placeholder-note">
+                  [Khoảng trống dành cho bức thư 120–150 chữ của bạn — bấm biểu tượng cây bút ở thanh Dock bên dưới hoặc sửa trường <code>letterBody</code> trong code để điền nội dung]
+                </p>
+                <div className="letter-line" />
+                <div className="letter-line" />
+                <div className="letter-line" />
+                <div className="letter-line" />
+                <div className="letter-line" />
+                <div className="letter-line short" />
+              </div>
+            )}
+
+            <div className="letter-sign-block">
+              <div className="letter-sign">{senderName}</div>
+              <button
+                type="button"
+                className="reply-trigger-link"
+                onClick={onOpenReply}
+              >
+                Nhắn lại níu coá
+              </button>
+            </div>
           </div>
 
-          {letterBody ? (
-            <div className="letter-body-text">
-              {letterBody.split(/\n+/).map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
-          ) : (
-            <div className="letter-placeholder-lines" aria-label="Khoảng trống để viết thư 120–150 chữ">
-              <p className="letter-placeholder-note">
-                [Khoảng trống dành cho bức thư 120–150 chữ của bạn — bấm biểu tượng cây bút ở thanh Dock bên dưới hoặc sửa trường <code>letterBody</code> trong code để điền nội dung]
-              </p>
-              <div className="letter-line" />
-              <div className="letter-line" />
-              <div className="letter-line" />
-              <div className="letter-line" />
-              <div className="letter-line" />
-              <div className="letter-line short" />
+          {hasReply && (
+            <div className="attached-reply-wrap" aria-label="Thư hồi âm đính kèm">
+              <div className="attached-reply-connector" aria-hidden="true">
+                <span className="attached-connector-line" />
+                <span className="attached-paperclip-badge">
+                  <Paperclip size={13} strokeWidth={2.2} />
+                </span>
+                <span className="attached-connector-line" />
+              </div>
+
+              <div className="attached-reply-card">
+                <div className="attached-reply-head">
+                  <span className="attached-reply-title">Thư đính kèm</span>
+                  <div className="attached-reply-meta">
+                    {replyNote.updatedAt && (
+                      <span className="attached-reply-time">{formatReplyTime(replyNote.updatedAt)}</span>
+                    )}
+                    <button
+                      type="button"
+                      className="attached-reply-edit"
+                      onClick={onOpenReply}
+                    >
+                      Sửa
+                    </button>
+                  </div>
+                </div>
+
+                <div className="attached-reply-body">
+                  {replyNote.message.split(/\n+/).map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+
+                <div className="attached-reply-sign">
+                  <span>Từ {replyNote.sender || 'Chị Thảo'}</span>
+                  <Heart size={13} className="attached-reply-heart" fill="currentColor" />
+                </div>
+              </div>
             </div>
           )}
-
-          <div className="letter-sign">
-            {senderName ? `— ${senderName}` : '— Ký tên'}
-          </div>
         </div>
       ),
     },
@@ -146,12 +236,22 @@ export default function SecretNotesSection({ loveConfig }) {
           ref={(el) => { trackRefs.current[idx] = el; }}
           className={frame.className}
         >
-          <div className="zoom-frame-sticky">
+          <div className={frame.stickyClassName}>
             <div
               ref={(el) => { cardRefs.current[idx] = el; }}
               className="zoom-frame-scale-wrap"
             >
               {frame.content}
+              <button
+                type="button"
+                className="scroll-cue frame-scroll-cue"
+                onClick={() => handleNext(frame.nextId)}
+                aria-label={frame.nextLabel}
+              >
+                <span className="scroll-cue-arrow" aria-hidden="true">
+                  <ChevronDown size={28} strokeWidth={1.8} />
+                </span>
+              </button>
             </div>
           </div>
         </div>

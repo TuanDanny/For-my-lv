@@ -33,22 +33,36 @@ export default function BlurText({
     return () => observer.disconnect();
   }, [triggerOnScroll]);
 
-  const words = text.split(' ');
+  const lines = String(text || '').split('\n');
+  const emNormalized = emWord.trim().toLowerCase();
+  const emWordsSet = new Set(emNormalized ? emNormalized.split(/\s+/) : []);
+  let wordCounter = 0;
 
   return (
     <Tag ref={ref} className={`blur-text ${visible ? 'is-visible' : ''} ${className}`}>
-      {words.map((word, idx) => {
-        const clean = word.replace(/[.,!?…]/g, '').toLowerCase();
-        const isEm = emWord && emWord.toLowerCase().split(' ').includes(clean);
+      {lines.map((line, lineIdx) => {
+        const lineTrimmed = line.trim();
+        const isWholeLineEm = Boolean(emNormalized) && lineTrimmed.toLowerCase() === emNormalized;
+        const words = lineTrimmed ? lineTrimmed.split(/\s+/) : [];
+
         return (
-          <span key={`${word}-${idx}`}>
-            <span
-              className="blur-word"
-              style={{ transitionDelay: `${idx * delayMs}ms` }}
-            >
-              {isEm ? <em>{word}</em> : word}
-            </span>
-            {idx < words.length - 1 ? ' ' : ''}
+          <span key={`line-${lineIdx}`} className="blur-line">
+            {words.map((word, idx) => {
+              const currentIndex = wordCounter++;
+              const clean = word.replace(/[.,!?…]/g, '').toLowerCase();
+              const isEm = isWholeLineEm || (emWordsSet.size > 0 && emWordsSet.has(clean));
+              return (
+                <span key={`${word}-${lineIdx}-${idx}`}>
+                  <span
+                    className="blur-word"
+                    style={{ transitionDelay: `${currentIndex * delayMs}ms` }}
+                  >
+                    {isEm ? <em>{word}</em> : word}
+                  </span>
+                  {idx < words.length - 1 ? ' ' : ''}
+                </span>
+              );
+            })}
           </span>
         );
       })}

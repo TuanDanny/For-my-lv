@@ -26,10 +26,10 @@ const IMAGE_EXTENSIONS = new Set([
 
 const DEFAULT_LOVE_CONFIG = {
   recipientName: 'Chị Thảo',
-  senderName: 'Từ người luôn nghĩ về chị',
+  senderName: 'Từ -Ân-',
   envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ chị mở...',
-  heroTitle: 'Góc xanh biếc & những chiếc Mèo Nhỏ',
-  heroEm: 'Mèo Nhỏ',
+  heroTitle: 'This Letter just for u\nWo xi huan de ren',
+  heroEm: 'Wo xi huan de ren',
   heroSubtitle:
     'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ chị.',
   letterBody: '',

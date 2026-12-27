@@ -106,7 +106,13 @@ export default function CurvedGalleryStrip({ items, onOpenItem }) {
   };
 
   return (
-    <section id="curved-gallery" className="curved-section" aria-label="Dải ảnh 3D trôi liên tục">
+    <section id="curved-gallery" className="curved-section" aria-label="Vài chiếc mèo dễ thương">
+      <div className="section-divider-head">
+        <span className="section-divider-line" aria-hidden="true" />
+        <h2 className="section-divider-title">Vài chiếc mèo dễ thương</h2>
+        <span className="section-divider-line" aria-hidden="true" />
+      </div>
+
       <div
         className="curved-viewport"
         onMouseEnter={() => { pausedRef.current = true; }}
