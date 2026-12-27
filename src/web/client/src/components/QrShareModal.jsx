@@ -20,7 +20,7 @@ export default function QrShareModal({ loveConfig, onClose }) {
       width: 900,
       margin: 2,
       color: {
-        dark: '#134E6F',
+        dark: '#075985',
         light: '#FFFFFF',
       },
       errorCorrectionLevel: 'M',
@@ -54,24 +54,24 @@ export default function QrShareModal({ loveConfig, onClose }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Soft pearl-white card background for shadow-box frame
-    ctx.fillStyle = '#FCFDFD';
+    // Soft sky-white card background for shadow-box frame
+    ctx.fillStyle = '#F7FBFF';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.strokeStyle = '#D5E8EA';
+    ctx.strokeStyle = '#CFE4F7';
     ctx.lineWidth = 8;
     ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
 
-    ctx.fillStyle = '#15323E';
+    ctx.fillStyle = '#0F2942';
     ctx.font = '600 66px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText(`Gửi ${loveConfig?.recipientName || 'Cậu'}`, canvas.width / 2, 210);
 
-    ctx.fillStyle = '#3D9970';
+    ctx.fillStyle = '#0284C7';
     ctx.font = '500 30px sans-serif';
     ctx.fillText('♥', canvas.width / 2, 275);
 
-    ctx.fillStyle = '#43626D';
+    ctx.fillStyle = '#51708A';
     ctx.font = '32px sans-serif';
     const lines = [
       'Mong mỗi lần nhìn thấy góc nhỏ này,',
@@ -89,12 +89,12 @@ export default function QrShareModal({ loveConfig, onClose }) {
       const y = 650;
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(x - 24, y - 24, size + 48, size + 48);
-      ctx.strokeStyle = '#D5E8EA';
+      ctx.strokeStyle = '#CFE4F7';
       ctx.lineWidth = 4;
       ctx.strokeRect(x - 24, y - 24, size + 48, size + 48);
       ctx.drawImage(qrImg, x, y, size, size);
 
-      ctx.fillStyle = '#227C9D';
+      ctx.fillStyle = '#0284C7';
       ctx.font = 'italic 30px Georgia, serif';
       ctx.fillText('Quét bằng Camera iPhone để mở bất ngờ ✨', canvas.width / 2, 1245);
 

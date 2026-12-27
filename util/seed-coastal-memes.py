@@ -9,19 +9,19 @@ CARDS = [
     {
         "path": os.path.join(BASE, "meo-ngam-hoa-anh-dao.png"),
         "size": (640, 760),
-        "bg": ((248, 253, 252), (218, 241, 236)),
-        "accent": (34, 124, 157),
-        "ear": (176, 224, 211),
+        "bg": ((248, 252, 255), (204, 234, 255)),
+        "accent": (2, 132, 199),
+        "ear": (175, 224, 252),
         "mood": "blush",
         "top_text": "Sáng nay gió biển dịu êm",
-        "bot_text": "chỉ muốn làm mèo lười ngắm mây xanh",
+        "bot_text": "chỉ muốn làm mèo lười ngắm trời xanh biếc",
     },
     {
         "path": os.path.join(BASE, "Mèo Ngơ", "meo-ngo-ngac-khong-hieu-gi.png"),
         "size": (640, 620),
-        "bg": ((247, 252, 254), (214, 236, 246)),
-        "accent": (19, 78, 111),
-        "ear": (184, 224, 240),
+        "bg": ((247, 251, 255), (196, 229, 254)),
+        "accent": (7, 89, 133),
+        "ear": (182, 226, 252),
         "mood": "shock",
         "top_text": "Ủa alo?",
         "bot_text": "Ai dễ thương ngang qua đây vậy ta??",
@@ -29,19 +29,19 @@ CARDS = [
     {
         "path": os.path.join(BASE, "Mèo Ngơ", "meo-doi-tra-sua.png"),
         "size": (640, 800),
-        "bg": ((249, 253, 251), (222, 243, 234)),
-        "accent": (46, 134, 108),
-        "ear": (186, 228, 209),
+        "bg": ((249, 253, 255), (210, 236, 255)),
+        "accent": (14, 165, 233),
+        "ear": (186, 228, 254),
         "mood": "plead",
         "top_text": "Nhìn đôi mắt long lanh này đi...",
-        "bot_text": "Hôm nay đi uống matcha biển xanh nha",
+        "bot_text": "Hôm nay đi dạo biển xanh nha",
     },
     {
         "path": os.path.join(BASE, "Mèo Ngủ", "meo-ngu-say-giac-hong.png"),
         "size": (640, 560),
-        "bg": ((246, 251, 254), (219, 239, 247)),
-        "accent": (34, 124, 157),
-        "ear": (190, 226, 240),
+        "bg": ((246, 251, 255), (206, 235, 255)),
+        "accent": (2, 132, 199),
+        "ear": (186, 228, 254),
         "mood": "sleep",
         "top_text": "Zzz... 5 phút nữa thôi",
         "bot_text": "Mơ thấy đang đi dạo dưới trời xanh biếc",
@@ -49,12 +49,12 @@ CARDS = [
     {
         "path": os.path.join(BASE, "Mèo Ngủ", "meo-om-trai-tim-hong.png"),
         "size": (640, 720),
-        "bg": ((248, 253, 252), (216, 240, 239)),
-        "accent": (27, 108, 132),
-        "ear": (175, 224, 218),
+        "bg": ((248, 252, 255), (199, 232, 255)),
+        "accent": (7, 89, 133),
+        "ear": (178, 225, 253),
         "mood": "love",
-        "top_text": "Gửi người thương chút bình yên",
-        "bot_text": "Chúc một ngày dịu mát như sóng biển xanh",
+        "top_text": "Gửi cậu một chút bình yên",
+        "bot_text": "Chúc một ngày dịu mát như sóng xanh biếc",
     },
 ]
 
@@ -83,21 +83,21 @@ def draw_gradient(img, top_rgb, bot_rgb):
 
 
 def draw_cat(draw, cx, cy, mood, ear_rgb, accent_rgb):
-    draw.ellipse((cx - 170, cy - 170, cx + 170, cy + 170), fill=(255, 255, 255, 195))
+    draw.ellipse((cx - 170, cy - 170, cx + 170, cy + 170), fill=(255, 255, 255, 200))
 
     ear_l = [(cx - 105, cy - 35), (cx - 120, cy - 145), (cx - 32, cy - 95)]
     ear_r = [(cx + 105, cy - 35), (cx + 120, cy - 145), (cx + 32, cy - 95)]
-    draw.polygon(ear_l, fill=(255, 255, 255), outline=(42, 82, 96))
-    draw.polygon(ear_r, fill=(255, 255, 255), outline=(42, 82, 96))
+    draw.polygon(ear_l, fill=(255, 255, 255), outline=(28, 72, 108))
+    draw.polygon(ear_r, fill=(255, 255, 255), outline=(28, 72, 108))
     draw.polygon([(cx - 95, cy - 48), (cx - 106, cy - 122), (cx - 46, cy - 86)], fill=ear_rgb)
     draw.polygon([(cx + 95, cy - 48), (cx + 106, cy - 122), (cx + 46, cy - 86)], fill=ear_rgb)
 
-    draw.ellipse((cx - 122, cy - 102, cx + 122, cy + 108), fill=(255, 255, 255), outline=(42, 82, 96), width=4)
+    draw.ellipse((cx - 122, cy - 102, cx + 122, cy + 108), fill=(255, 255, 255), outline=(28, 72, 108), width=4)
 
-    draw.ellipse((cx - 92, cy + 8, cx - 54, cy + 32), fill=(208, 235, 232))
-    draw.ellipse((cx + 54, cy + 8, cx + 92, cy + 32), fill=(208, 235, 232))
+    draw.ellipse((cx - 92, cy + 8, cx - 54, cy + 32), fill=(208, 234, 252))
+    draw.ellipse((cx + 54, cy + 8, cx + 92, cy + 32), fill=(208, 234, 252))
 
-    ink = (25, 62, 76)
+    ink = (15, 41, 66)
     if mood == "sleep":
         draw.arc((cx - 64, cy - 22, cx - 24, cy + 2), 10, 170, fill=ink, width=4)
         draw.arc((cx + 24, cy - 22, cx + 64, cy + 2), 10, 170, fill=ink, width=4)
@@ -125,8 +125,8 @@ def draw_cat(draw, cx, cy, mood, ear_rgb, accent_rgb):
         draw.arc((cx, cy + 16, cx + 18, cy + 32), 0, 180, fill=ink, width=3)
 
     for dy in (-6, 8):
-        draw.line([(cx - 142, cy + dy), (cx - 98, cy + dy + 4)], fill=(96, 134, 146), width=3)
-        draw.line([(cx + 98, cy + dy + 4), (cx + 142, cy + dy)], fill=(96, 134, 146), width=3)
+        draw.line([(cx - 142, cy + dy), (cx - 98, cy + dy + 4)], fill=(90, 130, 162), width=3)
+        draw.line([(cx + 98, cy + dy + 4), (cx + 142, cy + dy)], fill=(90, 130, 162), width=3)
 
     if mood == "love":
         hx, hy = cx, cy + 135
@@ -148,14 +148,14 @@ for card in CARDS:
     draw_gradient(img, card["bg"][0], card["bg"][1])
     draw = ImageDraw.Draw(img, "RGBA")
 
-    draw.rounded_rectangle((18, 18, w - 18, h - 18), radius=28, outline=(182, 221, 224, 220), width=3)
+    draw.rounded_rectangle((18, 18, w - 18, h - 18), radius=28, outline=(170, 215, 245, 220), width=3)
 
     f_top = load_font(30)
-    f_bot = load_font(26)
+    f_bot = load_font(25)
     draw_centered(draw, card["top_text"], 52, f_top, w, card["accent"])
     draw_cat(draw, w // 2, h // 2 - 10, card["mood"], card["ear"], card["accent"])
-    draw_centered(draw, card["bot_text"], h - 98, f_bot, w, (21, 50, 62))
+    draw_centered(draw, card["bot_text"], h - 98, f_bot, w, (15, 41, 66))
 
     img.convert("RGB").save(card["path"], "PNG")
 
-print("Seeded", len(CARDS), "coastal memes into", BASE)
+print("Seeded", len(CARDS), "xanh biec gradient memes into", BASE)

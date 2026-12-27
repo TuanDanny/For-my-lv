@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const FALLBACK_QUOTE =
-  'Giữa bầu trời xanh biếc và những tán lá dịu êm, chỉ mong mỗi ngày của người thương đều nhẹ nhàng và nhiều tiếng cười như thế này.';
+  'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của người thương đều nhẹ nhàng và nhiều tiếng cười như thế này.';
 
 // 3D scroll-linked quote reveal + floating 3D parallax photo cards
 export default function ScrollRevealSection({ items, quote, onOpenItem }) {

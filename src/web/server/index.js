@@ -38,11 +38,11 @@ app.use(express.json({ limit: '2mb' }));
 const DEFAULT_LOVE_CONFIG = {
   recipientName: 'Người thương',
   senderName: 'Từ người luôn nghĩ về bạn',
-  envelopeTeaser: 'Có một góc nhỏ bí mật đầy biển xanh, lá dịu và những chiếc mèo đang chờ bạn mở...',
-  heroTitle: 'Góc biển xanh & những chiếc Mèo Nhỏ',
+  envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ bạn mở...',
+  heroTitle: 'Góc xanh biếc & những chiếc Mèo Nhỏ',
   heroEm: 'Mèo Nhỏ',
   heroSubtitle: 'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ bạn.',
-  storyQuote: 'Giữa bầu trời xanh biếc và những tán lá dịu êm, chỉ mong mỗi ngày của người thương đều nhẹ nhàng và nhiều tiếng cười như thế này.',
+  storyQuote: 'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của người thương đều nhẹ nhàng và nhiều tiếng cười như thế này.',
   secretCards: [
     {
       front: 'Điều thứ nhất muốn nhắc bạn...',
@@ -58,7 +58,7 @@ const DEFAULT_LOVE_CONFIG = {
     },
   ],
   finaleTitle: 'Cảm ơn vì đã xuất hiện thật dịu dàng',
-  finaleMessage: 'Chúc người thương luôn bình yên như mặt biển xanh biếc và tươi tắn như nhành lá sớm mai.',
+  finaleMessage: 'Chúc người thương luôn bình yên và rạng rỡ như bầu trời xanh biếc.',
 };
 
 function mergeLoveConfig(saved = {}) {

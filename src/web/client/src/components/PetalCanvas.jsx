@@ -23,8 +23,8 @@ export default function PetalCanvas({ enabled }) {
     };
     window.addEventListener('resize', handleResize);
 
-    const LEAF_COUNT = 18;
-    const particles = Array.from({ length: LEAF_COUNT }, (_, i) => ({
+    const PARTICLE_COUNT = 18;
+    const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       size: 5 + Math.random() * 6.5,
@@ -34,8 +34,8 @@ export default function PetalCanvas({ enabled }) {
       swaySpeed: 0.01 + Math.random() * 0.014,
       angle: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.014,
-      alpha: 0.28 + Math.random() * 0.3,
-      tone: i % 2 === 0 ? 'leaf' : 'ocean',
+      alpha: 0.3 + Math.random() * 0.32,
+      tone: i % 2 === 0 ? 'sky' : 'deep',
     }));
 
     const render = () => {
@@ -61,12 +61,12 @@ export default function PetalCanvas({ enabled }) {
 
         const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, p.size);
         grad.addColorStop(0, '#ffffff');
-        if (p.tone === 'leaf') {
-          grad.addColorStop(0.65, '#c8eadb');
-          grad.addColorStop(1, '#84c9ac');
+        if (p.tone === 'sky') {
+          grad.addColorStop(0.65, '#bae6fd');
+          grad.addColorStop(1, '#38bdf8');
         } else {
-          grad.addColorStop(0.65, '#cde8f2');
-          grad.addColorStop(1, '#7fc2dc');
+          grad.addColorStop(0.65, '#a5dcfb');
+          grad.addColorStop(1, '#0284c7');
         }
 
         ctx.fillStyle = grad;

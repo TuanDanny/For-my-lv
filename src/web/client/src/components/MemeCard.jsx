@@ -64,7 +64,7 @@ export default function MemeCard({
           className="tilt-glare"
           aria-hidden="true"
           style={{
-            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.5), rgba(168,220,209,0.18) 45%, transparent 72%)`,
+            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.52), rgba(125,211,252,0.22) 45%, transparent 72%)`,
           }}
         />
       )}
