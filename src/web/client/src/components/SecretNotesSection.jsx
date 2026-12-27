@@ -37,13 +37,12 @@ export default function SecretNotesSection({ loveConfig }) {
         }
 
         const rect = track.getBoundingClientRect();
-        // Enter: starts tiny (~1px) when track top enters near bottom of viewport,
-        // reaches full scale=1 cleanly before sticking in center.
-        const enterProgress = clamp01((vh * 0.94 - rect.top) / (vh * 0.88));
+        // Tighter 2x shorter scroll curve: tiny (~1px) on enter -> crisp full size quickly
+        const enterProgress = clamp01((vh * 0.98 - rect.top) / (vh * 0.48));
         const enterEased = easeOutCubic(enterProgress);
 
-        // Exit: gently softens only when track bottom scrolls past upper part of viewport
-        const exitProgress = clamp01((vh * 0.65 - rect.bottom) / (vh * 0.52));
+        // Gentle exit as the track leaves the upper half of the viewport
+        const exitProgress = clamp01((vh * 0.42 - rect.bottom) / (vh * 0.36));
 
         let scale = 0.004 + enterEased * 0.996;
         let opacity = Math.min(1, enterProgress * 1.8);

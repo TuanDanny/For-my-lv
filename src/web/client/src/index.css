@@ -1174,8 +1174,8 @@ button {
 .landing-hero {
   max-width: 1100px;
   margin: 0 auto;
-  min-height: calc(78dvh - 76px);
-  padding: 2.5rem 1.75rem 2.2rem;
+  min-height: calc(39dvh - 38px);
+  padding: 1.35rem 1.75rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1189,7 +1189,7 @@ button {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-top: 1.5rem;
+  margin-top: 1.15rem;
 }
 
 .hero-cta-btn {
@@ -1198,7 +1198,7 @@ button {
 }
 
 .scroll-cue {
-  margin-top: 2.1rem;
+  margin-top: 0.95rem;
   border: none;
   background: transparent;
   display: inline-flex;
@@ -1236,23 +1236,23 @@ button {
 
 .zoom-frame-track {
   position: relative;
-  height: 155vh;
+  height: 78vh;
   width: 100%;
 }
 
 .zoom-frame-track-letter {
-  height: 185vh;
+  height: 96vh;
 }
 
 .zoom-frame-sticky {
   position: sticky;
-  top: 0;
-  height: 100dvh;
+  top: 14dvh;
+  height: 66dvh;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom));
+  padding: 0.75rem 1.25rem;
   overflow: hidden;
   pointer-events: none;
 }
@@ -1922,8 +1922,8 @@ button {
   }
 
   .landing-hero {
-    min-height: calc(70dvh - 82px);
-    padding: 1.5rem 0.95rem 1.4rem;
+    min-height: 31dvh;
+    padding: 0.85rem 0.95rem 0.75rem;
   }
 
   .hero-cta-row {
@@ -1938,7 +1938,20 @@ button {
   }
 
   .scroll-cue {
-    margin-top: 1.3rem;
+    margin-top: 0.65rem;
+  }
+
+  .zoom-frame-track {
+    height: 74vh;
+  }
+
+  .zoom-frame-track-letter {
+    height: 94vh;
+  }
+
+  .zoom-frame-sticky {
+    top: 10dvh;
+    height: 72dvh;
   }
 
   .secrets-section {
