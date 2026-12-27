@@ -232,6 +232,13 @@ button {
   font-size: 1.08rem;
   font-weight: 600;
   color: var(--ocean-deep);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.wax-envelope:hover .env-letter-line,
+.wax-envelope.open .env-letter-line {
+  opacity: 1;
 }
 
 .env-letter-sub {
