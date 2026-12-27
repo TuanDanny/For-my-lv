@@ -4,6 +4,7 @@ import { FolderPlus, ImagePlus, Upload, X } from 'lucide-react';
 export default function UploadModal({
   folders,
   defaultFolder,
+  isStaticMode = false,
   onClose,
   onUploaded,
   onCreateFolder,
@@ -75,9 +76,19 @@ export default function UploadModal({
           Thêm khoảnh khắc mèo mới
         </h2>
         <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--plum-muted)' }}>
-          Ảnh sẽ được lưu trực tiếp vào thư mục <code>cat meme</code> của bạn.
+          {isStaticMode
+            ? 'Trang đang chạy trên Vercel Cloud. Để thêm ảnh mới vào link QR, chép ảnh vào thư mục src/web/cat meme trên máy rồi deploy lại nhé.'
+            : 'Ảnh sẽ được lưu trực tiếp vào thư mục cat meme của bạn.'}
         </p>
 
+        {isStaticMode ? (
+          <div style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'flex-end' }}>
+            <button type="button" className="pill-btn primary" onClick={onClose}>
+              Đã hiểu
+            </button>
+          </div>
+        ) : (
+          <>
         <div style={{ marginTop: '1rem' }}>
           <label className="field-label" htmlFor="upload-folder-select">
             Lưu vào thư mục con
@@ -196,6 +207,8 @@ export default function UploadModal({
             <span>{uploading ? 'Đang tải lên...' : `Tải ${files.length || ''} ảnh lên`}</span>
           </button>
         </div>
+          </>
+        )}
       </div>
     </div>
   );

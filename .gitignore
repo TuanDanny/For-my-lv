@@ -3,6 +3,12 @@ node_modules/
 dist/
 **/dist/
 **/album-meta.json
+src/web/client/public/media/
+src/web/client/public/album-static.json
+.vercel/
 *.log
 .env
 .DS_Store
+
+.vercel
+.env*

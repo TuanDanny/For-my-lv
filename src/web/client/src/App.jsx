@@ -16,8 +16,35 @@ import LightboxModal from './components/LightboxModal';
 import SlideshowModal from './components/SlideshowModal';
 import UploadModal from './components/UploadModal';
 import LoveConfigModal from './components/LoveConfigModal';
+import QrShareModal from './components/QrShareModal';
 import { dreamyAmbience } from './utils/ambientAudio';
 import { copyMemeToClipboard } from './utils/clipboard';
+
+const STATIC_STORAGE_KEY = 'neko_static_overrides_v1';
+
+function readStaticOverrides() {
+  try {
+    const raw = localStorage.getItem(STATIC_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        items: parsed.items || {},
+        loveConfig: parsed.loveConfig || null,
+      };
+    }
+  } catch {
+    // Ignore storage issues
+  }
+  return { items: {}, loveConfig: null };
+}
+
+function writeStaticOverrides(data) {
+  try {
+    localStorage.setItem(STATIC_STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // Ignore storage issues
+  }
+}
 
 const DEFAULT_LOVE_CONFIG = {
   recipientName: 'Người thương',
@@ -58,6 +85,7 @@ export default function App() {
   });
   const [loading, setLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isStaticMode, setIsStaticMode] = useState(false);
 
   const [envelopeOpen, setEnvelopeOpen] = useState(() => {
     try {
@@ -79,6 +107,7 @@ export default function App() {
   const [slideshowOpen, setSlideshowOpen] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [loveModalOpen, setLoveModalOpen] = useState(false);
+  const [qrModalOpen, setQrModalOpen] = useState(false);
   const [toast, setToast] = useState('');
 
   const showToast = useCallback((msg) => {
@@ -94,9 +123,48 @@ export default function App() {
   const fetchAlbum = useCallback(async (quiet = false) => {
     if (!quiet) setIsRefreshing(true);
     try {
-      const res = await fetch('/api/album');
-      if (!res.ok) throw new Error('Không thể tải dữ liệu album');
-      const data = await res.json();
+      const preferStatic = typeof window !== 'undefined' && window.__NEKO_RUNTIME__ === 'static';
+      let data = null;
+      let staticFallback = preferStatic;
+
+      if (!preferStatic) {
+        try {
+          const res = await fetch('/api/album');
+          const ctype = res.headers.get('content-type') || '';
+          if (res.ok && ctype.includes('application/json')) {
+            data = await res.json();
+          } else {
+            staticFallback = true;
+          }
+        } catch {
+          staticFallback = true;
+        }
+      }
+
+      if (staticFallback) {
+        const staticRes = await fetch('/album-static.json');
+        if (!staticRes.ok) throw new Error('Không thể tải dữ liệu album');
+        data = await staticRes.json();
+        const overrides = readStaticOverrides();
+        data = {
+          ...data,
+          images: (data.images || []).map((img) => {
+            const ov = overrides.items[img.id];
+            if (!ov) return img;
+            return {
+              ...img,
+              ...(typeof ov.favorite === 'boolean' ? { favorite: ov.favorite } : {}),
+              ...(typeof ov.title === 'string' ? { rawTitle: ov.title, title: ov.title || img.title } : {}),
+              ...(typeof ov.caption === 'string' ? { caption: ov.caption } : {}),
+            };
+          }),
+          loveConfig: overrides.loveConfig || data.loveConfig || DEFAULT_LOVE_CONFIG,
+        };
+        setIsStaticMode(true);
+      } else {
+        setIsStaticMode(data?.mode === 'static');
+      }
+
       setAlbum({
         ...data,
         loveConfig: data.loveConfig || DEFAULT_LOVE_CONFIG,
@@ -111,6 +179,14 @@ export default function App() {
 
   useEffect(() => {
     fetchAlbum(true);
+  }, [fetchAlbum]);
+
+  useEffect(() => {
+    if (isStaticMode) {
+      return () => {
+        dreamyAmbience.stop();
+      };
+    }
 
     const evtSource = new EventSource('/api/events');
     evtSource.onmessage = (event) => {
@@ -127,7 +203,7 @@ export default function App() {
       evtSource.close();
       dreamyAmbience.stop();
     };
-  }, [fetchAlbum]);
+  }, [fetchAlbum, isStaticMode]);
 
   const loveConfig = album.loveConfig || DEFAULT_LOVE_CONFIG;
 
@@ -208,6 +284,14 @@ export default function App() {
       ),
     }));
 
+    if (isStaticMode) {
+      const ov = readStaticOverrides();
+      ov.items[item.id] = { ...(ov.items[item.id] || {}), favorite: nextFav };
+      writeStaticOverrides(ov);
+      showToast(nextFav ? 'Đã thêm vào mục yêu thích ♡' : 'Đã bỏ yêu thích');
+      return;
+    }
+
     try {
       const res = await fetch('/api/images/meta', {
         method: 'PATCH',
@@ -223,6 +307,24 @@ export default function App() {
   };
 
   const handleSaveMeta = async (id, { title, caption }) => {
+    if (isStaticMode) {
+      const cleanTitle = (title || '').trim();
+      const cleanCaption = (caption || '').trim();
+      const ov = readStaticOverrides();
+      ov.items[id] = { ...(ov.items[id] || {}), title: cleanTitle, caption: cleanCaption };
+      writeStaticOverrides(ov);
+      setAlbum((prev) => ({
+        ...prev,
+        images: prev.images.map((img) =>
+          img.id === id
+            ? { ...img, rawTitle: cleanTitle, title: cleanTitle || img.title, caption: cleanCaption }
+            : img
+        ),
+      }));
+      showToast('Đã lưu ghi chú trên trình duyệt ✨');
+      return;
+    }
+
     const res = await fetch('/api/images/meta', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -237,6 +339,15 @@ export default function App() {
   };
 
   const handleSaveLoveConfig = async (nextConfig) => {
+    if (isStaticMode) {
+      const ov = readStaticOverrides();
+      ov.loveConfig = nextConfig;
+      writeStaticOverrides(ov);
+      setAlbum((prev) => ({ ...prev, loveConfig: nextConfig }));
+      showToast('Đã lưu lời nhắn trên trình duyệt ✨');
+      return;
+    }
+
     const res = await fetch('/api/love-config', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -311,6 +422,7 @@ export default function App() {
         onOpenSlideshow={() => setSlideshowOpen(true)}
         onOpenUpload={() => setUploadOpen(true)}
         onOpenLoveConfig={() => setLoveModalOpen(true)}
+        onOpenQr={() => setQrModalOpen(true)}
         hasImages={filteredImages.length > 0}
       />
 
@@ -486,6 +598,7 @@ export default function App() {
         <UploadModal
           folders={album.folders}
           defaultFolder={selectedFolder}
+          isStaticMode={isStaticMode}
           onClose={() => setUploadOpen(false)}
           onUploaded={(count) => {
             fetchAlbum(true);
@@ -500,6 +613,13 @@ export default function App() {
           loveConfig={loveConfig}
           onClose={() => setLoveModalOpen(false)}
           onSave={handleSaveLoveConfig}
+        />
+      )}
+
+      {qrModalOpen && (
+        <QrShareModal
+          loveConfig={loveConfig}
+          onClose={() => setQrModalOpen(false)}
         />
       )}
 

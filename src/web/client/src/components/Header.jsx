@@ -1,4 +1,4 @@
-import { Heart, Music, PenLine, Play, Plus, Search, Sparkles, VolumeX, X } from 'lucide-react';
+import { Heart, Music, PenLine, Play, Plus, QrCode, Search, Sparkles, VolumeX, X } from 'lucide-react';
 
 export default function Header({
   searchQuery,
@@ -13,6 +13,7 @@ export default function Header({
   onOpenSlideshow,
   onOpenUpload,
   onOpenLoveConfig,
+  onOpenQr,
   hasImages,
 }) {
   return (
@@ -67,13 +68,23 @@ export default function Header({
 
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn mobile-hide-btn"
             onClick={onOpenSlideshow}
             disabled={!hasImages}
             title="Slideshow"
             aria-label="Phát Slideshow"
           >
             <Play size={15} />
+          </button>
+
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onOpenQr}
+            title="Mã QR & Thiệp khung ảnh"
+            aria-label="Mã QR truy cập nhanh"
+          >
+            <QrCode size={15} />
           </button>
 
           <button
@@ -88,7 +99,7 @@ export default function Header({
 
           <button
             type="button"
-            className={`icon-btn ${petalsEnabled ? 'active' : ''}`}
+            className={`icon-btn mobile-hide-btn ${petalsEnabled ? 'active' : ''}`}
             onClick={onTogglePetals}
             title={petalsEnabled ? 'Tắt hiệu ứng trôi' : 'Bật hiệu ứng trôi'}
             aria-label="Bật tắt hiệu ứng trôi"
@@ -98,7 +109,7 @@ export default function Header({
 
           <button
             type="button"
-            className={`icon-btn ${audioPlaying ? 'active' : ''}`}
+            className={`icon-btn mobile-hide-btn ${audioPlaying ? 'active' : ''}`}
             onClick={onToggleAudio}
             title={audioPlaying ? 'Tắt nhạc nhẹ' : 'Bật nhạc nhẹ'}
             aria-label="Bật tắt âm thanh"

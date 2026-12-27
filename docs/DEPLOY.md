@@ -1,6 +1,16 @@
 # Hướng dẫn chạy 24/24 miễn phí & xem trên iPhone
 
-## 1. Xem nhanh trên iPhone khi chung Wi-Fi
+## 1. Link Vercel chạy 24/24 (Đã triển khai)
+
+- **URL chính thức:** https://for-my-lv.vercel.app
+- **Mã QR quét bằng iPhone:** [util/neko-bien-qr.png](../util/neko-bien-qr.png)
+- Khi thêm ảnh mới vào `src/web/cat meme` và đẩy lên nhánh `main` (hoặc chạy `npx vercel --prod`), script `src/web/scripts/prepare-static.mjs` tự động đóng gói toàn bộ ảnh và lời nhắn vào bản build tĩnh `src/web/client/dist` trên Vercel CDN.
+
+*(Cấu hình dự án trên Vercel: Framework `Vite`, Install Command `npm run install:all`, Build Command `npm run build`, Output Directory `src/web/client/dist`.)*
+
+---
+
+## 2. Xem nhanh trên iPhone khi chung Wi-Fi (Chạy từ máy Windows)
 1. Chạy `npm start` tại thư mục gốc (hoặc mở `util/start-album.bat`).
 2. Xem địa chỉ `LAN / iPhone access` in ra trên terminal (ví dụ `http://192.168.100.133:3001`).
 3. Mở Safari trên iPhone → nhập địa chỉ đó → bấm nút **Chia sẻ (Share)** → **Thêm vào Màn hình chính (Add to Home Screen)** để dùng như ứng dụng riêng.

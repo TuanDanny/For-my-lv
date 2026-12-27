@@ -41,7 +41,14 @@ For-my-lv/
 
 ---
 
-## Cách chạy nhanh
+## Trải nghiệm trực tuyến (Vercel 24/24) & Mã QR
+
+- **Link web chạy 24/24 trên Vercel:** https://for-my-lv.vercel.app
+- **Mã QR quét vào thẳng trang:** [util/neko-bien-qr.png](util/neko-bien-qr.png) *(hoặc bấm nút **Mã QR** trên thanh công cụ để tải mã QR & thiệp khung ảnh)*
+
+---
+
+## Cách chạy nhanh (Cục bộ kết nối folder `cat meme`)
 
 ### 1. Cài đặt thư viện & build giao diện
 ```bash

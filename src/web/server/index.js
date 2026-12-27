@@ -390,6 +390,11 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, status: 'awake', uptimeSec: Math.round(process.uptime()) });
 });
 
+// Override static runtime mode when served by local Express backend
+app.get('/runtime-mode.js', (_req, res) => {
+  res.type('application/javascript').send("window.__NEKO_RUNTIME__ = 'local';\n");
+});
+
 // --- Serve built React frontend if available ---
 if (fs.existsSync(CLIENT_DIST_DIR)) {
   app.use(express.static(CLIENT_DIST_DIR));

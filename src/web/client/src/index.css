@@ -1820,7 +1820,8 @@ button {
     flex-basis: 100%;
   }
 
-  .btn-label-hide {
+  .btn-label-hide,
+  .mobile-hide-btn {
     display: none;
   }
 
