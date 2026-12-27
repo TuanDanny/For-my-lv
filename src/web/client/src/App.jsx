@@ -85,7 +85,9 @@ export default function App() {
   });
   const [loading, setLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [isStaticMode, setIsStaticMode] = useState(false);
+  const [isStaticMode, setIsStaticMode] = useState(
+    () => typeof window !== 'undefined' && window.__NEKO_RUNTIME__ === 'static'
+  );
 
   const [envelopeOpen, setEnvelopeOpen] = useState(() => {
     try {
