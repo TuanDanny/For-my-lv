@@ -25,15 +25,16 @@ const IMAGE_EXTENSIONS = new Set([
 ]);
 
 const DEFAULT_LOVE_CONFIG = {
-  recipientName: 'Người thương',
-  senderName: 'Từ người luôn nghĩ về bạn',
-  envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ bạn mở...',
+  recipientName: 'Chị Thảo',
+  senderName: 'Từ người luôn nghĩ về chị',
+  envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ chị mở...',
   heroTitle: 'Góc xanh biếc & những chiếc Mèo Nhỏ',
   heroEm: 'Mèo Nhỏ',
   heroSubtitle:
-    'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ bạn.',
+    'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ chị.',
+  letterBody: '',
   storyQuote:
-    'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của người thương đều nhẹ nhàng và nhiều tiếng cười như thế này.',
+    'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của chị Thảo đều nhẹ nhàng và nhiều tiếng cười như thế này.',
   secretCards: [
     {
       front: 'Điều thứ nhất muốn nhắc bạn...',

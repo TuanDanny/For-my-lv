@@ -36,13 +36,14 @@ app.use(express.json({ limit: '2mb' }));
 
 // --- Metadata persistence ---
 const DEFAULT_LOVE_CONFIG = {
-  recipientName: 'Người thương',
-  senderName: 'Từ người luôn nghĩ về bạn',
-  envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ bạn mở...',
+  recipientName: 'Chị Thảo',
+  senderName: 'Từ người luôn nghĩ về chị',
+  envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ chị mở...',
   heroTitle: 'Góc xanh biếc & những chiếc Mèo Nhỏ',
   heroEm: 'Mèo Nhỏ',
-  heroSubtitle: 'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ bạn.',
-  storyQuote: 'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của người thương đều nhẹ nhàng và nhiều tiếng cười như thế này.',
+  heroSubtitle: 'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ chị.',
+  letterBody: '',
+  storyQuote: 'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của chị Thảo đều nhẹ nhàng và nhiều tiếng cười như thế này.',
   secretCards: [
     {
       front: 'Điều thứ nhất muốn nhắc bạn...',
@@ -77,6 +78,7 @@ function mergeLoveConfig(saved = {}) {
     ...(typeof saved.heroTitle === 'string' && saved.heroTitle.trim() ? { heroTitle: saved.heroTitle.trim() } : {}),
     ...(typeof saved.heroEm === 'string' ? { heroEm: saved.heroEm.trim() } : {}),
     ...(typeof saved.heroSubtitle === 'string' && saved.heroSubtitle.trim() ? { heroSubtitle: saved.heroSubtitle.trim() } : {}),
+    ...(typeof saved.letterBody === 'string' ? { letterBody: saved.letterBody.trim() } : {}),
     ...(typeof saved.storyQuote === 'string' && saved.storyQuote.trim() ? { storyQuote: saved.storyQuote.trim() } : {}),
     ...(typeof saved.finaleTitle === 'string' && saved.finaleTitle.trim() ? { finaleTitle: saved.finaleTitle.trim() } : {}),
     ...(typeof saved.finaleMessage === 'string' && saved.finaleMessage.trim() ? { finaleMessage: saved.finaleMessage.trim() } : {}),

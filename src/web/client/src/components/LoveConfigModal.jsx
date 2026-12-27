@@ -91,6 +91,18 @@ export default function LoveConfigModal({ loveConfig, onClose, onSave }) {
           </div>
 
           <div>
+            <label className="field-label" htmlFor="lc-letter">Nội dung bức thư Frame 3 (120–150 chữ)</label>
+            <textarea
+              id="lc-letter"
+              className="dream-textarea"
+              style={{ minHeight: '140px' }}
+              value={form.letterBody || ''}
+              onChange={(e) => updateField('letterBody', e.target.value)}
+              placeholder="Viết bức thư khoảng 120–150 chữ gửi chị Thảo tại đây..."
+            />
+          </div>
+
+          <div>
             <label className="field-label" htmlFor="lc-quote">Câu trích dẫn khi cuộn trang</label>
             <textarea
               id="lc-quote"

@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowDown, Heart, Play, Plus, Sparkles } from 'lucide-react';
+import { ChevronDown, Heart, Plus, Sparkles } from 'lucide-react';
 import AuroraBackground from './components/AuroraBackground';
 import PetalCanvas from './components/PetalCanvas';
 import LoveEnvelopeIntro from './components/LoveEnvelopeIntro';
-import Header from './components/Header';
 import BlurText from './components/BlurText';
 import SecretNotesSection from './components/SecretNotesSection';
 import CurvedGalleryStrip from './components/CurvedGalleryStrip';
@@ -47,15 +46,16 @@ function writeStaticOverrides(data) {
 }
 
 const DEFAULT_LOVE_CONFIG = {
-  recipientName: 'Người thương',
-  senderName: 'Từ người luôn nghĩ về bạn',
-  envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ bạn mở...',
+  recipientName: 'Chị Thảo',
+  senderName: 'Từ người luôn nghĩ về chị',
+  envelopeTeaser: 'Có một góc nhỏ bí mật đầy sắc trời xanh biếc và những chiếc mèo đang chờ chị mở...',
   heroTitle: 'Góc xanh biếc & những chiếc Mèo Nhỏ',
   heroEm: 'Mèo Nhỏ',
   heroSubtitle:
-    'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ bạn.',
+    'Mỗi lần thấy mệt mỏi hay vu vơ buồn, cứ mở góc nhỏ này ra nhé — mọi biểu cảm mèo dễ thương và lời nhắn bí mật đều đang chờ chị.',
+  letterBody: '',
   storyQuote:
-    'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của người thương đều nhẹ nhàng và nhiều tiếng cười như thế này.',
+    'Giữa bầu trời và mặt biển xanh biếc dịu êm, chỉ mong mỗi ngày của chị Thảo đều nhẹ nhàng và nhiều tiếng cười như thế này.',
   secretCards: [
     {
       front: 'Điều thứ nhất muốn nhắc bạn...',
@@ -406,27 +406,12 @@ export default function App() {
 
       {!envelopeOpen && (
         <LoveEnvelopeIntro
-          loveConfig={loveConfig}
           onOpen={handleDismissEnvelope}
         />
       )}
 
-      <Header
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onlyFavorites={onlyFavorites}
-        onToggleFavorites={() => setOnlyFavorites((v) => !v)}
-        favoriteCount={favoriteCount}
-        petalsEnabled={petalsEnabled}
-        onTogglePetals={() => setPetalsEnabled((v) => !v)}
-        audioPlaying={audioPlaying}
-        onToggleAudio={handleToggleAudio}
-        onOpenSlideshow={() => setSlideshowOpen(true)}
-        onOpenUpload={() => setUploadOpen(true)}
-        onOpenLoveConfig={() => setLoveModalOpen(true)}
-        onOpenQr={() => setQrModalOpen(true)}
-        hasImages={filteredImages.length > 0}
-      />
+      {/* Spacer preserves exact vertical height where top menu bar previously sat */}
+      <div className="topbar-spacer" aria-hidden="true" />
 
       {/* Chapter 1: Full-Viewport Coastal Romantic Hero */}
       <section className="landing-hero">
@@ -444,18 +429,7 @@ export default function App() {
             className="pill-btn primary hero-cta-btn"
             onClick={() => scrollToSection('secret-notes')}
           >
-            <span>Khám phá</span>
-            <ArrowDown size={15} />
-          </button>
-
-          <button
-            type="button"
-            className="pill-btn hero-cta-btn"
-            onClick={() => setSlideshowOpen(true)}
-            disabled={filteredImages.length === 0}
-          >
-            <Play size={15} />
-            <span>Slideshow</span>
+            <span>Kéo xuống nha^^</span>
           </button>
         </div>
 
@@ -463,14 +437,16 @@ export default function App() {
           type="button"
           className="scroll-cue"
           onClick={() => scrollToSection('secret-notes')}
-          aria-label="Cuộn xuống"
+          aria-label="Kéo xuống"
         >
-          <span className="scroll-cue-mouse" />
+          <span className="scroll-cue-arrow" aria-hidden="true">
+            <ChevronDown size={28} strokeWidth={1.8} />
+          </span>
         </button>
       </section>
 
-      {/* Chapter 2: Interactive Curiosity Flip Cards */}
-      <SecretNotesSection cards={loveConfig.secretCards} />
+      {/* Chapter 2: 3 Sequential Scroll-Zoom Frames */}
+      <SecretNotesSection loveConfig={loveConfig} />
 
       {/* Chapter 3: Continuous 3D Curved Gallery Strip */}
       <CurvedGalleryStrip
@@ -567,6 +543,8 @@ export default function App() {
         onToggleAudio={handleToggleAudio}
         onOpenSlideshow={() => setSlideshowOpen(true)}
         onOpenUpload={() => setUploadOpen(true)}
+        onOpenLoveConfig={() => setLoveModalOpen(true)}
+        onOpenQr={() => setQrModalOpen(true)}
         onReplayEnvelope={handleReplayEnvelope}
         hasImages={filteredImages.length > 0}
         onScrollTo={scrollToSection}

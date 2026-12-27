@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Mail, Sparkles } from 'lucide-react';
 
-export default function LoveEnvelopeIntro({ loveConfig, onOpen }) {
+export default function LoveEnvelopeIntro({ onOpen }) {
   const [opening, setOpening] = useState(false);
 
   const handleReveal = () => {
@@ -28,7 +28,7 @@ export default function LoveEnvelopeIntro({ loveConfig, onOpen }) {
         >
           <div className="env-flap" />
           <div className="env-letter">
-            <span className="env-letter-line">Gửi {loveConfig.recipientName} ♡</span>
+            <span className="env-letter-line">Gửi chị Thảo ♡</span>
           </div>
           <div className="env-front" />
           <span className="env-seal">
@@ -37,7 +37,9 @@ export default function LoveEnvelopeIntro({ loveConfig, onOpen }) {
         </button>
 
         <h1 className="envelope-title">
-          Một góc nhỏ <em>bí mật</em> dành cho bạn
+          Dear,
+          <br />
+          Chị <em>Thảo iuu</em>^^
         </h1>
 
         <div className="envelope-actions">
@@ -48,14 +50,6 @@ export default function LoveEnvelopeIntro({ loveConfig, onOpen }) {
           >
             <Sparkles size={15} />
             <span>Mở thư</span>
-          </button>
-
-          <button
-            type="button"
-            className="envelope-skip"
-            onClick={onOpen}
-          >
-            Bỏ qua →
           </button>
         </div>
       </div>
