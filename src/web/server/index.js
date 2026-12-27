@@ -331,6 +331,18 @@ app.put('/api/reply-note', async (req, res) => {
   }
 });
 
+app.delete('/api/reply-note', async (_req, res) => {
+  try {
+    const meta = await readMeta();
+    meta.replyNote = null;
+    await writeMeta(meta);
+    broadcastSync('reply-note');
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
 app.post('/api/folders', async (req, res) => {
   try {
     const rawName = String(req.body?.name || '').trim();

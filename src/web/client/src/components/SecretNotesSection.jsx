@@ -27,6 +27,7 @@ export default function SecretNotesSection({
   loveConfig,
   replyNote,
   onOpenReply,
+  onClearReply,
   onScrollTo,
 }) {
   const trackRefs = useRef([]);
@@ -182,17 +183,17 @@ export default function SecretNotesSection({
             </div>
           </div>
 
-          {hasReply && (
-            <div className="attached-reply-wrap" aria-label="Thư hồi âm đính kèm">
-              <div className="attached-reply-connector" aria-hidden="true">
-                <span className="attached-connector-line" />
-                <span className="attached-paperclip-badge">
+          <div className="attached-reply-wrap" aria-label={hasReply ? 'Thư hồi âm đính kèm' : 'Mở thư đính kèm'}>
+            <div className="attached-reply-connector" aria-hidden="true">
+              <span className="attached-connector-line" />
+            </div>
+
+            {hasReply ? (
+              <div className="attached-reply-card is-expanded">
+                <span className="attached-paperclip-badge attached-card-clip" aria-hidden="true">
                   <Paperclip size={13} strokeWidth={2.2} />
                 </span>
-                <span className="attached-connector-line" />
-              </div>
 
-              <div className="attached-reply-card">
                 <div className="attached-reply-head">
                   <span className="attached-reply-title">Thư đính kèm</span>
                   <div className="attached-reply-meta">
@@ -205,6 +206,13 @@ export default function SecretNotesSection({
                       onClick={onOpenReply}
                     >
                       Sửa
+                    </button>
+                    <button
+                      type="button"
+                      className="attached-reply-edit attached-reply-clear"
+                      onClick={onClearReply}
+                    >
+                      Xóa
                     </button>
                   </div>
                 </div>
@@ -220,8 +228,18 @@ export default function SecretNotesSection({
                   <Heart size={13} className="attached-reply-heart" fill="currentColor" />
                 </div>
               </div>
-            </div>
-          )}
+            ) : (
+              <button
+                type="button"
+                className="attached-reply-orb"
+                onClick={onOpenReply}
+                aria-label="Viết thư đính kèm nhắn lại"
+                title="Nhắn lại níu coá"
+              >
+                <Paperclip size={19} strokeWidth={2} className="attached-orb-icon" />
+              </button>
+            )}
+          </div>
         </div>
       ),
     },

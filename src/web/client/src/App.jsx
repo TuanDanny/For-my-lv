@@ -21,10 +21,15 @@ import { dreamyAmbience } from './utils/ambientAudio';
 import { copyMemeToClipboard } from './utils/clipboard';
 
 const STATIC_STORAGE_KEY = 'neko_static_overrides_v1';
-const REPLY_STORAGE_KEY = 'neko_reply_letter_v1';
+const REPLY_STORAGE_KEY = 'neko_reply_letter_v2';
+const LEGACY_REPLY_STORAGE_KEY = 'neko_reply_letter_v1';
 
 function readStoredReply() {
   try {
+    // Clear legacy test entry so default state starts empty as requested
+    if (localStorage.getItem(LEGACY_REPLY_STORAGE_KEY)) {
+      localStorage.removeItem(LEGACY_REPLY_STORAGE_KEY);
+    }
     const raw = localStorage.getItem(REPLY_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
@@ -435,6 +440,23 @@ export default function App() {
     }
   };
 
+  const handleClearReply = async () => {
+    writeStoredReply(null);
+    setReplyNote(null);
+
+    if (isStaticMode) {
+      showToast('Đã thu gọn thư đính kèm thành icon tròn');
+      return;
+    }
+
+    try {
+      await fetch('/api/reply-note', { method: 'DELETE' });
+    } catch {
+      // Already cleared locally
+    }
+    showToast('Đã thu gọn thư đính kèm thành icon tròn');
+  };
+
   const handleCopy = async (item) => {
     const result = await copyMemeToClipboard(item.url);
     if (result === 'image') {
@@ -521,6 +543,7 @@ export default function App() {
         loveConfig={loveConfig}
         replyNote={replyNote}
         onOpenReply={() => setReplyModalOpen(true)}
+        onClearReply={handleClearReply}
         onScrollTo={scrollToSection}
       />
 
@@ -684,6 +707,7 @@ export default function App() {
           initialReply={replyNote}
           onClose={() => setReplyModalOpen(false)}
           onSend={handleSaveReply}
+          onClear={handleClearReply}
         />
       )}
 

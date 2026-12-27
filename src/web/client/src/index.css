@@ -1534,13 +1534,13 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: -0.25rem 0 -0.25rem;
+  margin: -0.1rem 0 0;
   z-index: 3;
 }
 
 .attached-connector-line {
   width: 1.5px;
-  height: 12px;
+  height: 16px;
   background: repeating-linear-gradient(
     180deg,
     #93c5fd 0,
@@ -1551,8 +1551,8 @@ button {
 }
 
 .attached-paperclip-badge {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%);
   border: 1.5px solid #bae6fd;
@@ -1563,10 +1563,80 @@ button {
   box-shadow: 0 6px 16px -6px rgba(2, 132, 199, 0.35);
 }
 
+.attached-card-clip {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-16deg);
+  z-index: 4;
+}
+
+/* Collapsed cute circular icon when no reply text yet */
+.attached-reply-orb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 58%, #bae6fd 100%);
+  color: var(--ocean-azure);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 12px 28px -10px rgba(2, 132, 199, 0.42),
+    0 0 0 5px rgba(125, 211, 252, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    color 0.22s ease;
+  animation: replyOrbFloat 3.4s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.attached-orb-icon {
+  transform: rotate(-14deg);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.attached-reply-orb:hover {
+  transform: scale(1.1) translateY(-2px);
+  color: var(--ocean-deep);
+  box-shadow:
+    0 16px 34px -10px rgba(2, 132, 199, 0.52),
+    0 0 0 7px rgba(56, 189, 248, 0.28),
+    inset 0 1.5px 0 #ffffff;
+}
+
+.attached-reply-orb:hover .attached-orb-icon {
+  transform: rotate(0deg) scale(1.06);
+}
+
+.attached-reply-orb:active {
+  transform: scale(0.96);
+}
+
+@keyframes replyOrbFloat {
+  0%, 100% {
+    box-shadow:
+      0 12px 28px -10px rgba(2, 132, 199, 0.38),
+      0 0 0 4px rgba(125, 211, 252, 0.2),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  }
+  50% {
+    box-shadow:
+      0 16px 32px -10px rgba(2, 132, 199, 0.48),
+      0 0 0 8px rgba(125, 211, 252, 0.3),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  }
+}
+
 .attached-reply-card {
+  position: relative;
   width: 100%;
+  margin-top: 8px;
   border-radius: 26px;
-  padding: 1.5rem 1.85rem 1.4rem;
+  padding: 1.6rem 1.85rem 1.4rem;
   text-align: left;
   background:
     radial-gradient(circle at 92% 12%, rgba(125, 211, 252, 0.2), transparent 50%),
@@ -1577,6 +1647,52 @@ button {
     0 0 0 1px rgba(255, 255, 255, 0.9) inset;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  transform-origin: top center;
+  animation: replyCardExpand 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes replyCardExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.attached-reply-clear {
+  color: var(--plum-muted);
+}
+
+.attached-reply-clear:hover {
+  color: #be123c;
+}
+
+.reply-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.reply-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: none;
+  background: transparent;
+  padding: 0.42rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--plum-muted);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.reply-clear-btn:hover {
+  background: rgba(190, 18, 60, 0.08);
+  color: #be123c;
 }
 
 .attached-reply-head {

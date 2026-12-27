@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Heart, Send, X } from 'lucide-react';
+import { Heart, Send, Trash2, X } from 'lucide-react';
 
 // Reply letter popup sharing the exact aesthetic and stationery layout of Frame 3's letter card.
-export default function ReplyLetterModal({ initialReply, onClose, onSend }) {
+export default function ReplyLetterModal({ initialReply, onClose, onSend, onClear }) {
   const [message, setMessage] = useState(initialReply?.message || '');
   const [sender, setSender] = useState(initialReply?.sender || 'Chị Thảo');
   const [sending, setSending] = useState(false);
+  const hasExisting = Boolean(initialReply?.message?.trim());
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -83,14 +84,30 @@ export default function ReplyLetterModal({ initialReply, onClose, onSend }) {
               />
             </label>
 
-            <button
-              type="submit"
-              className="reply-send-btn"
-              disabled={!message.trim() || sending}
-            >
-              <Send size={14} strokeWidth={2.2} />
-              <span>{sending ? 'Đang gửi...' : 'Gửi'}</span>
-            </button>
+            <div className="reply-footer-actions">
+              {hasExisting && onClear && (
+                <button
+                  type="button"
+                  className="reply-clear-btn"
+                  onClick={async () => {
+                    await onClear();
+                    onClose();
+                  }}
+                >
+                  <Trash2 size={13} strokeWidth={2} />
+                  <span>Xóa</span>
+                </button>
+              )}
+
+              <button
+                type="submit"
+                className="reply-send-btn"
+                disabled={!message.trim() || sending}
+              >
+                <Send size={14} strokeWidth={2.2} />
+                <span>{sending ? 'Đang gửi...' : 'Gửi'}</span>
+              </button>
+            </div>
           </div>
         </form>
       </div>
